@@ -5,13 +5,13 @@ services:
     ports:
       - "23444:7860"
     environment:
-      - API_URL=${API_URL:-http://localhost:23442}
+      - API_URL=${API_URL:-http://192.168.10.252:23442}
     volumes:
       - ./interfaz:/app
     networks:
-      - train_service
+      - control_network
 
 networks:
-  train_service:
-    name: train_service
+  control_network:
+    name: control_network
     external: true
