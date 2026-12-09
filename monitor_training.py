@@ -6,12 +6,14 @@ and identifies which Celery worker (invoker) is executing them.
 It then prints the exact commands necessary to check Docker logs on the remote nodes.
 """
 
-import urllib.request
 import json
+import os
 import re
 import sys
+import urllib.request
 
-API_URL = "http://192.168.10.252:23442"
+VERSION = "2.1.1"
+API_URL = os.getenv("API_URL", "http://192.168.10.252:23442")
 
 def fetch_json(endpoint: str):
     """Fetches JSON data from the specified API endpoint."""
@@ -104,7 +106,7 @@ def main():
                 print(f"        1. Docker logs (real-time stream):")
                 print(f"           ssh -t wyolo@{invoker_ip} \"docker logs -f {executor_name}\"")
                 print(f"        2. Log file (persistent log file on host):")
-                print(f"           ssh -t wyolo@{invoker_ip} \"tail -f /home/wyolo/train_service_results/logs_{executor_name}.txt\"")
+                print(f"           ssh -t wyolo@{invoker_ip} \"tail -f /home/wyolo/train_service_results/executor_{executor_name}.log\"")
             else:
                 print("        Could not resolve invoker IP. Check the container logs directly on the corresponding host node.")
         else:
